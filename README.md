@@ -14,6 +14,7 @@ The exercises are designed to run **entirely in a browser**. You do not need to 
 | GitHub Copilot (Free is sufficient) | Code completion and chat | Free has monthly limits on completions and chat usage |
 | Gemini API (Google AI Studio free tier) | Call the LLM. Create a key with a **personal** Google account and pass it through the Codespaces secret `GEMINI_API_KEY` | The free tier has per-minute and daily limits (see "Assumptions and Constraints" below) |
 | Google Colab (T4 GPU, free tier) | Used only for LoRA training in Lecture 02 | GPU usage time is limited. Disconnect and delete the runtime when you finish |
+| AWS account (issued by the course) | Deploy in Lecture 07. Sign in with `aws sso login` | AWS resources incur charges. Clean them up after the exercise and homework |
 
 To run locally on your own PC, install Python 3.12 and [uv](https://docs.astral.sh/uv/), run `uv sync --frozen`, and set the `GEMINI_API_KEY` environment variable.
 
@@ -58,10 +59,14 @@ uv run python -m scripts.build_rag_index
 
 To recreate the same experimental database, add `--rebuild` to the build command. Run `unset AIE_RAG_DB` to return to the bundled database. Tree mode (`--tree`) and full context (`--full-context`) do not need the search database.
 
+## Lecture 07 — Deploy a chat app to AWS
+
+See [the exercise and homework](lectures/07/problem.md) and [the submission template](lectures/07/answer.md). Deploy the [simplechat](simplechat/) Bedrock app using Terraform. Rebuild the Codespace after syncing Lecture 07 to install Terraform and AWS CLI. The [app README](simplechat/README.md) lists the commands and troubleshooting.
+
 ## Structure
 
 ```
-.devcontainer/   Codespaces environment definition (Python 3.12, uv, Node.js; runs uv sync --frozen on startup)
+.devcontainer/   Codespaces environment definition (Python 3.12, uv, Node.js, Terraform, AWS CLI; runs uv sync --frozen on startup)
 .github/workflows/test.yml  Runs tests for each PR (enable workflows in the Actions tab in your fork)
 app/
   config.py      Loads the model name and API key
@@ -88,6 +93,7 @@ notebooks/       Lecture 02: LoRA notebook for Google Colab (lora_format_tuning.
 scripts/
   build_rag_index.py Lecture 05: embed materials and build the search database
   make_sft_dataset.py Lecture 02: prepare training data
+simplechat/      Lecture 07 chatbot deployed to AWS
 tests/           Tests (no API key required)
 pyproject.toml / uv.lock  Dependencies and their pinned versions
 ```
@@ -98,7 +104,7 @@ pyproject.toml / uv.lock  Dependencies and their pinned versions
 2. Complete the exercises and homework, and fill in `lectures/NN/answer.md`
 3. Push, then create a PR from your working branch to `main` **within your own fork**
 
-Homework has three levels: "Basic", "Implementation", and "Advanced". Completing any one level is sufficient.
+Homework has three levels: "Basic", "Implementation", and "Advanced". Completing any one level is sufficient. For Lecture 07, work through Basic, Implementation, Advanced 1, and Advanced 2 in order and submit your progress.
 
 ## Assumptions and Constraints
 
