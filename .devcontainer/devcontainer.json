@@ -1,0 +1,38 @@
+{
+  "name": "AIE2026",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    // Node.js for Lecture 03 and the Lecture 07 frontend build.
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    // Lecture 07 AWS deployment.
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "1.17.2",
+      "tflint": "none",
+      "terragrunt": "none"
+    },
+    "ghcr.io/devcontainers/features/aws-cli:1": { "version": "latest" }
+  },
+  "containerEnv": {
+    "PYDANTIC_AI_NO_BANNER": "1",
+    "UV_LINK_MODE": "copy",
+    // Skip Terraform update checks and default to the deployment region.
+    "CHECKPOINT_DISABLE": "1",
+    "AWS_REGION": "us-east-1"
+  },
+  // Secrets requested when creating a Codespace.
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Google AI Studio で発行した Gemini API キー",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  },
+  "postCreateCommand": "pipx install uv && uv sync --frozen",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "GitHub.copilot-chat", "hashicorp.terraform"],
+      "settings": {
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}
