@@ -63,11 +63,20 @@ To recreate the same experimental database, add `--rebuild` to the build command
 
 See [the exercise and homework](lectures/07/problem.md) and [the submission template](lectures/07/answer.md). Deploy the [simplechat](simplechat/) Bedrock app using Terraform. Rebuild the Codespace after syncing Lecture 07 to install Terraform and AWS CLI. The [app README](simplechat/README.md) lists the commands and troubleshooting.
 
+## Lecture 08 — Record changes and enforce a quality gate
+
+See [the exercise and homework](lectures/08/problem.md) and [the submission template](lectures/08/answer.md). Run unit tests and regression cases in order, and record the results locally in MLflow.
+
+```bash
+uv run --with mlflow==3.18.0 python -m app.gate
+uv run python -m app.gate --stage 0
+uv run --with mlflow==3.18.0 mlflow server --backend-store-uri sqlite:///.cache/mlflow/mlflow.db --port 5000
+```
+
 ## Structure
 
 ```
 .devcontainer/   Codespaces environment definition (Python 3.12, uv, Node.js, Terraform, AWS CLI; runs uv sync --frozen on startup)
-.github/workflows/test.yml  Runs tests for each PR (enable workflows in the Actions tab in your fork)
 app/
   config.py      Loads the model name and API key
   ask.py         Lecture 01: ask the LLM a question
@@ -78,10 +87,12 @@ app/
   mcp_server.py  Lecture 06: MCP server that exposes the glossary
   mcp_agent.py   Lecture 06: learning support agent that uses MCP server tools (MCP client)
   mcp_servers.json Lecture 06: configuration of MCP servers to use (mcpServers format)
+  gate.py        Lecture 08: quality gate and MLflow tracking
 data/
   glossary.json  Course glossary
   lectures/      Key points from each session
   eval/          Lecture 04: evaluation set (lec04_cases.jsonl) and grading rubric (rubric.md)
+                  Lecture 08: regression cases, gate configuration and baseline (lec08_*)
   rag_data/      Lecture 05: text (lectures.json), table of contents (tree.json), page/term relationships (graph.json), search database (index.sqlite3)
 tools/
   annotate.py    Lecture 04: interface for labeling the evaluation set (Streamlit; temporarily added with uv run --with)
@@ -89,6 +100,7 @@ tools/
 lectures/NN/
   problem.md     Exercises and homework for that session
   answer.md      File for you to fill in and submit
+  08/gate.yml    Lecture 08: GitHub Actions homework template
 notebooks/       Lecture 02: LoRA notebook for Google Colab (lora_format_tuning.ipynb)
 scripts/
   build_rag_index.py Lecture 05: embed materials and build the search database

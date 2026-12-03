@@ -1,0 +1,3 @@
+{"id": "lec01-5steps", "question": "What are the five stages of AI engineering described in Lecture 01?", "expect_lecture": 1}
+{"id": "lec02-lora", "question": "According to Lecture 02, what does LoRA freeze and what does it train?", "expect_lecture": 2}
+{"id": "lec03-loop", "question": "How did Lecture 03 describe the loop in an agent?", "expect_lecture": 3}
