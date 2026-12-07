@@ -1,8 +1,20 @@
-# Lecture 06 Answers
+# Lecture 06 answers
+
+## Exercises
+
+<!-- Paste the original [tool call] lines. Leave unfinished steps blank. -->
+
+- Tool name in STEP 1 —
+- STEP 2 [tool call] —
+- STEP 3 [tool call] —
+- STEP 4 [tool call] —
+- Observations and questions —
 
 ## Homework
 
-- Level chosen: Basic
-- What I did: The MCP server already published `get_lecture_summary`, so I left the server and agent code as they were. I listed the tools and asked, “What do we learn in Lecture 2?”
-- Result: The tool list included `glossary_get_lecture_summary`. The trace showed it being called with lecture 2, and the agent returned the Lecture 2 summary. All 11 tests passed.
-- What I noticed: The agent gets the tool list from the server when it starts, so I didn’t need to change the agent configuration. The server name is added to the tool name. I confirmed the tool list, trace, and test results myself. I used Copilot to help check the project and write up my results.
+- Level attempted: Basic
+- What I did: Added `server.tool()(tools.get_lecture_summary)` to `app/mcp_server.py`. I left the MCP agent and server configuration unchanged.
+- Results: Python syntax compilation passed. I could not run the tool-list command or test suite in this shell: the existing virtual environment pointed to a missing interpreter, and restoring dependencies was blocked by a package download timeout. I have not yet confirmed that the tool appears in the live tool list or is called in a trace.
+- What AI helped with: Copilot found that the tool was not registered, added the registration line, and checked its syntax. It could not run the MCP integration checks because the environment dependencies were unavailable.
+- What I checked myself: I have not yet personally rechecked the tool list, trace, or test output. I need to run those checks in the Codespace before claiming them complete.
+- Observations and questions: The agent discovers tools when it starts the server. The prefixed tool name combines the configured server name `glossary` with the function name `get_lecture_summary`.
