@@ -177,6 +177,6 @@ Other services (approximate, before free-tier discounts):
 
 <!-- Complete and push when done with AWS. If continuing beyond the deadline, record the planned cleanup date and update this section afterward. -->
 
-- Cleanup status: scheduled — planned cleanup date: <FILL DATE>. (AWS charges continue until cleanup is done.)
-- Final `terraform destroy` line: <FILL after cleanup>
-- Final state bucket deletion line (redact the account ID): <FILL after cleanup>
+- Cleanup status: **done** (2026-12-07). All AWS resources destroyed and the Terraform state bucket deleted.
+- Final `terraform destroy` line: `Destroy complete! Resources: 36 destroyed.`
+- Final state bucket deletion line (redact the account ID): state bucket `simplechat-tfstate-<ACCOUNT_ID>-us-east-1` deleted (no managed resources in state).
