@@ -1,0 +1,31 @@
+# Lecture 07 simplechat files. Paths are relative to this folder.
+
+# Terraform
+# Track .terraform.lock.hcl to pin provider versions.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+terraform/.build/
+# State bucket settings, generated per user because they contain the account ID.
+terraform/backend.hcl
+
+# React dependencies and build output
+# Track frontend/package-lock.json to pin dependency versions.
+frontend/node_modules/
+frontend/build/
+# Local development settings (environment variables beginning with VITE_)
+frontend/.env*.local
+
+# Lambda test output and similar files
+response.json
+*.log

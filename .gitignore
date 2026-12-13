@@ -16,4 +16,11 @@ learning_log/
 # Lecture 05: search databases regenerated from the materials
 .cache/rag/
 
+# Lecture 08: local MLflow data
+.cache/mlflow/
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Lecture 05: generated benchmark outputs
 /.day5_benchmark_outputs/

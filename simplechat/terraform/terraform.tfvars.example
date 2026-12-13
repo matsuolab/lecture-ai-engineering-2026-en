@@ -1,0 +1,22 @@
+# Copy this file to terraform.tfvars and set your values.
+#   cp terraform.tfvars.example terraform.tfvars
+# Terraform loads terraform.tfvars automatically. Git ignores this file.
+
+# Deployment region
+aws_region = "us-east-1"
+
+# Specify your own AWS account ID to prevent deployment to another account (recommended).
+# Check with: aws sts get-caller-identity --query Account --output text
+# allowed_account_ids = ["123456789012"]
+
+# Sign-in email addresses (required). Replace the example with your own.
+# When you apply the plan, Cognito sends an invitation with a temporary password to the address.
+# Addresses outside this list cannot sign up or sign in.
+allowed_emails = ["you@example.com"]
+
+# Resource name prefix. Use a distinct prefix for another deployment in the same account.
+project_name = "simplechat"
+
+# Bedrock model to invoke
+model_id = "us.amazon.nova-lite-v1:0"
+# model_id = "us.amazon.nova-micro-v1:0"

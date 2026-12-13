@@ -1,0 +1,10 @@
+{
+  "eval_set": "data/eval/lec08_regression.jsonl",
+  "eval_set_version": "v1",
+  "checks": {
+    "citation": "The answer contains a lecture and page citation.",
+    "searched": "The agent calls search_materials.",
+    "no_search_error": "search_materials returns no error.",
+    "expected_lecture": "A citation names the expected lecture."
+  }
+}
