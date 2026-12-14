@@ -71,3 +71,22 @@ variable "log_retention_days" {
   type        = number
   default     = 7
 }
+
+# Lecture 07 Advanced 2 — Blue/Green
+
+variable "stable_version" {
+  description = "Primary (Blue) Lambda version; null uses latest."
+  type        = string
+  default     = null
+}
+
+variable "canary_weight" {
+  description = "Fraction of traffic routed to Green."
+  type        = number
+  default     = 0
+
+  validation {
+    condition     = var.canary_weight >= 0 && var.canary_weight < 1
+    error_message = "canary_weight must be >= 0 and < 1."
+  }
+}
