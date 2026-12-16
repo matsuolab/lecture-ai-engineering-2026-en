@@ -1,0 +1,25 @@
+# Lecture 09 evaluation questions (one per line; lines starting with # are ignored). Do not edit between runs.
+What are the five stages of AI engineering used in this course?
+In Lecture 2, what does LoRA freeze and what does it train?
+In Lecture 2, what does QLoRA add on top of LoRA?
+In Lecture 3, how does an agent's loop work?
+In Lecture 3, why should the tests that decide whether a task is completed be read-only?
+In Lecture 4, which criteria does the rubric use to grade the agent's answers?
+In Lecture 4, what should happen when the LLM judge answers "unsure"?
+In Lecture 5, what is the difference between vector search and graph-based retrieval (Graph RAG)?
+In Lecture 5, what is the main drawback of passing all materials as full context instead of using RAG?
+In Lecture 6, what is MCP?
+In Lecture 6, how do you add a new MCP server to the course agent?
+In Lecture 7, which Terraform commands save a plan to a file and then apply exactly that plan?
+In Lecture 7, why does the chat API return 401 when it is called without signing in?
+In Lecture 7, how do you clean up the AWS resources after the exercise?
+In Lecture 8, what is a quality gate?
+In Lecture 8, what is the difference between Stage 0 and Stage 1 of the gate?
+In Lecture 8, what is the difference between a run and a trace?
+In Lecture 8, which backup model is used as the fallback?
+What are the free-tier rate limits of gemini-3.5-flash-lite mentioned in Lecture 8?
+What is the homework deadline?
+When is a lecture's homework considered complete?
+How do I recreate the exercise branch from the published starting tag?
+What is the capital of France?
+Will I pass the course if I skip the Lecture 9 homework?
