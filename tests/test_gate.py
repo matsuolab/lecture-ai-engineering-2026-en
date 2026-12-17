@@ -105,3 +105,32 @@ def test_primary_citation_with_a_linked_translation():
     citation = 'Lecture 2 · Japanese source p. 52 · translated PDF p.75'
     match = gate.CITATION.search(citation)
     assert (int(match["lecture"]), int(match["page"])) == (2, 52)
+
+
+# ---------------------------------------------------------------- Lecture 08 implementation: cited pages
+def test_cited_pages_extracts_lists_and_ranges():
+    assert gate.cited_pages("Lecture 2 · translated PDF, p. 52") == {(2, 52)}
+    assert gate.cited_pages("Lecture 2 · translated PDF, p. 51, p. 52") == {(2, 51), (2, 52)}
+    assert gate.cited_pages("Lecture 2 · PDF p.51 and p.53") == {(2, 51), (2, 53)}
+    assert gate.cited_pages("Lecture 2 · PDF p.51–53") == {(2, 51), (2, 52), (2, 53)}
+    assert gate.cited_pages("(Lecture 1 · PDF p.5) and (Lecture 3 · PDF p.12)") == {(1, 5), (3, 12)}
+    assert gate.cited_pages("Lecture 2 · PDF p.52, 2026 edition") == {(2, 52)}  # a bare number is not a page
+    assert gate.cited_pages("No citation here.") == set()
+
+
+def test_cited_pages_rule():
+    searched, retrieved = ["search_materials"], {(2, 51), (2, 52)}
+    assert gate.check_answer("Lecture 2 · translated PDF, p. 52", searched, [], 2, retrieved)["cited_pages_retrieved"]
+    assert gate.check_answer("Lecture 2 · translated PDF, p. 51, p. 52", searched, [], 2, retrieved)["cited_pages_retrieved"]
+    assert not gate.check_answer("Lecture 2 · translated PDF, p. 99", searched, [], 2, retrieved)["cited_pages_retrieved"]
+    # One invented page in a list is enough to fail.
+    assert not gate.check_answer("Lecture 2 · translated PDF, p. 52, p. 99", searched, [], 2, retrieved)["cited_pages_retrieved"]
+    # Right page, wrong lecture.
+    assert not gate.check_answer("Lecture 3 · translated PDF, p. 52", searched, [], 2, retrieved)["cited_pages_retrieved"]
+
+
+def test_case_fails_with_invented_page(monkeypatch):
+    monkeypatch.setattr("app.retrieval.search", lambda *args, **kwargs: [HIT])
+    r = gate.run_case(agent_module.agent, CASE, fake_model("Freeze the base weights. (Lecture 2 · translated PDF, p. 99)"))
+    assert r["checks"]["citation"] and r["checks"]["expected_lecture"]
+    assert not r["checks"]["cited_pages_retrieved"] and not r["passed"]
