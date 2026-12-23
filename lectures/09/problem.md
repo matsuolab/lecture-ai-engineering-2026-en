@@ -27,7 +27,7 @@ Run open-quri and submit your homework in the course repository.
 
 The index contains the Japanese materials for Lectures 01–08 and the course-wide materials from `aie-2026` on Quri (quri.omnicamp.us). The materials are distributed separately from the open-quri repository. Download the index from the student-only folder.
 
-- [Course indexes on Google Drive](https://drive.google.com/drive/folders/1kOOZ3clEJuBNbzxcH8nkg7p2XpcSaYO)
+- [Course indexes on Google Drive](https://drive.google.com/drive/folders/1kOOZ3clEJuBNbzxcH8nkg7p2XpcSaYOi)
 
 | ZIP file | When to use it |
 |---|---|
