@@ -1,76 +1,111 @@
+
 # Lecture 07 answers
 
 ## Exercise
 
-<!-- Leave unfinished steps blank. Omit account IDs, emails, tokens, passwords and public app URLs. The STS ARN includes your email. Copy plan excerpts using the redacted command from STEP 3 item 5. -->
-
-Paste the filtered plan from STEP 3 item 5.
-
-- STEP 3 final plan line
-- STEP 3 block from `# aws_lambda_function.chat will be created` through the closing brace
-
-```text
-
-```
-
-- STEP 4 final apply line
-- STEP 4 `cloudfront_distribution_id`
-- STEP 5 unauthenticated API result (first curl line)
-- STEP 5 Lambda logs (filtered using the command in the exercise)
-
-```text
-
-```
+- STEP 3 final plan line: Not performed.
+- STEP 3 Lambda plan block: Not available.
+- STEP 4 final apply line: Not performed.
+- STEP 4 CloudFront distribution ID: Not available.
+- STEP 5 unauthenticated API result: Not tested.
+- STEP 5 Lambda logs: Not available.
 
 - Observations and questions
+
+AWS deployment and live application testing were not performed because I maintained a zero-AWS-spend constraint. No deployment evidence or live inference logs are available.
 
 ## Homework
 
-<!-- Proceed in order and submit what you complete. -->
+- Progress: Basic - partially completed.
 
-- Progress (Basic / Implementation / Advanced 1 / Advanced 2)
 - Work performed
+
+1. Checked the repository and `lec07` branch.
+2. Checked the local Node.js and npm environment.
+3. Installed frontend dependencies using `npm.cmd ci`.
+4. Successfully completed the frontend production build using `npm.cmd run build`.
+5. Reviewed Terraform configurations for S3, CloudFront, Cognito, API Gateway, Lambda, IAM, CloudWatch, variables and outputs.
+6. Reviewed Lambda request validation, conversation history, Bedrock invocation and response parsing.
+7. Verified the Bedrock invocation permissions and Lambda logging permissions in the Terraform source.
+
 - Basic results (operation, access, architecture and monthly estimate)
+
+**Operation**
+
+The application was not deployed. No AWS resources were provisioned as part of this workflow. The frontend production build completed successfully locally.
+
+**Access**
+
+According to the Terraform configuration:
+- CloudFront is intended to distribute the frontend.
+- S3 stores the static frontend files.
+- Cognito manages user authentication.
+- API Gateway protects the chat POST endpoint using a Cognito authorizer.
+- A valid authorization token is required for the protected chat endpoint.
+- User creation is administratively controlled.
+
+These access controls were reviewed in source code, not tested against a live deployment.
+
+**Architecture**
+
+1. CloudFront - frontend distribution.
+2. Amazon S3 â€” static frontend hosting.
+3. Amazon Cognito â€” user authentication.
+4. Amazon API Gateway â€” chat API and authorization.
+5. AWS Lambda â€” request processing and model invocation.
+6. Amazon Bedrock â€” configured Nova Lite model.
+7. Amazon CloudWatch â€” Lambda execution logs.
+8. S3 â€” Terraform state storage when configured.
+
+**Monthly inference cost estimate**
+
+Assumptions:
+- 100 users.
+- 10 questions per user per day.
+- 20 working days per month.
+- 20,000 requests per month.
+- 1,000 input tokens and 300 output tokens per request.
+
+Using illustrative Nova Lite rates of $0.06 per million input tokens and $0.24 per million output tokens:
+
+Input tokens = 20,000 x 1,000 = 20 million.
+
+Output tokens = 20,000 x 300 = 6 million.
+
+Input cost = 20 Ã— $0.06 = $1.20.
+
+Output cost = 6 Ã— $0.24 = $1.44.
+
+Estimated monthly inference cost = **$2.64**.
+
+This is a theoretical inference-only estimate, not actual usage or a bill. Infrastructure costs are excluded. Actual input usage may increase because conversation history is included in subsequent requests.
+
 - Where you used AI and what you verified yourself
+
+AI assistance was used to understand the assignment, review the Terraform architecture, interpret the Lambda implementation and organize the cost calculation.
+
+I independently checked the repository branch, local environment, frontend dependency installation, successful production build, Terraform configuration, IAM permissions and Lambda response parsing.
+
+No claim of successful AWS deployment or live API testing is made.
+
 - Observations and questions
+
+The local frontend build succeeded. The application architecture and authentication flow were reviewed. Deployment, live sign-in, API testing, Bedrock inference and CloudWatch log verification remain incomplete.
 
 ### Implementation
 
-- Change and reason
-- Plan differences (final line and changed resources)
-- Before/after results for the same question
-- Rollback procedure and result
+Not attempted.
 
 ### Advanced 1
 
-- Provider and model
-- API details (authentication and request/response format)
-- How the API key was provided (omit the key)
-- Observed failure and evidence for its cause and fix
-- Results (for example Lambda logs)
-- Restoration before Advanced 2 (final plan line and `Using model:`)
+Not attempted.
 
 ### Advanced 2
 
-<!-- Redact IDs and emails. Use the redacted STEP 3 command for plan excerpts. -->
-
-- 2-1 criteria set before Green
-- 2-1 Green change
-- 2-1 final plan lines for alias, canary, switch and rollback
-- 2-1 canary counts by version and observed differences
-- 2-1 switch or rollback decision and reason
-- 2-1 rollback time
-- 2-1 drift after changing the alias outside Terraform and how you reconciled it
-- 2-2 AI used and prompt
-- 2-2 deployment report and decision
-- 2-2 canary report and decision
-- 2-2 switch report and decision
-- 2-2 AI mistakes or rule violations and differences from 2-1
+Not attempted.
 
 ## Cleanup
 
-<!-- Complete and push when done with AWS. If continuing beyond the deadline, record the planned cleanup date and update this section afterward. -->
-
-- Cleanup status (done / scheduled, with date)
-- Final `terraform destroy` line
-- Final state bucket deletion line (redact the account ID)
+- Cleanup status: Not applicable for this workflow. No AWS application resources or Terraform state bucket were provisioned as part of this workflow.
+- Final `terraform destroy` line: Not applicable â€” no deployment was performed.
+- Final state bucket deletion line: Not applicable â€” no state bucket was created as part of this workflow.
