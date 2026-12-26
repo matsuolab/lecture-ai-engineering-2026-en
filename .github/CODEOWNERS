@@ -1,0 +1,8 @@
+# Lecture 08 Advanced: the quality gate must not be changed by the author of a change alone.
+# With branch protection "Require review from Code Owners", a PR touching these paths
+# cannot be merged until the owner approves it.
+/app/gate.py                 @boomiappdeveloper1992-hub
+/data/eval/                  @boomiappdeveloper1992-hub
+/tests/test_gate.py          @boomiappdeveloper1992-hub
+/.github/workflows/          @boomiappdeveloper1992-hub
+/.github/CODEOWNERS          @boomiappdeveloper1992-hub

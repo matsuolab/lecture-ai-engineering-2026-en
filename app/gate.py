@@ -34,7 +34,13 @@ EXPERIMENT = "lec08-gate"
 
 # Match the citation supplied by the localized DB, or the plain Lecture N / PDF p.N fallback.
 CITATION = re.compile('(?i)\\bLecture\\s+(?P<lecture>\\d+)\\s*[·•,:–-]?\\s*(?:(?:translated\\ PDF|Japanese\\ source|PDF)\\s*[,،:]?\\s*)?(?:p(?:age)?\\.?)\\s*(?P<page>\\d+)')
-CHECK_NAMES = {'citation': 'Citation', 'searched': 'Search', 'no_search_error': 'No search error', 'expected_lecture': 'Expected lecture'}
+CHECK_NAMES = {'citation': 'Citation', 'searched': 'Search', 'no_search_error': 'No search error', 'expected_lecture': 'Expected lecture',
+               'cited_pages_retrieved': 'Cited pages'}
+# Lecture 08 implementation: further pages after a citation, e.g. "p. 51, p. 52" or "p. 51 and p. 52",
+# and page ranges such as "p. 51–52". A list item must start with "p." so that other numbers are not read as pages.
+PAGE_LIST = re.compile(r'\s*(?:,|;|&|and)\s*p(?:age)?\.?\s*(?P<page>\d+)', re.IGNORECASE)
+PAGE_RANGE = re.compile(r'\s*[–-]\s*(?P<to>\d+)')
+MAX_RANGE = 20  # A longer "range" is more likely a misread than a real citation.
 
 # Inputs that determine an answer, mapped to the fields recorded in an MLflow run.
 CATEGORIES = {
@@ -120,7 +126,8 @@ def fingerprint(agent_module, config: dict) -> dict:
         "rag_top_k": app_config.RAG_TOP_K,
         "eval_set": f"{config['eval_set']} {config['eval_set_version']}",
         "eval_set_sha": sha((ROOT / config["eval_set"]).read_bytes()),
-        "judge": "Rule-based checks (no LLM judge)",
+        # Lecture 08 implementation: the rule set has a version too, so runs with 4 and 5 rules are not mixed up.
+        "judge": "Rule-based checks v2: 5 rules incl. cited pages (no LLM judge)",
     }
 
 
@@ -150,6 +157,30 @@ def stage0(current: dict, baseline: dict | None) -> bool:
 
 
 # ---------------------------------------------------------------- Stage 1
+def _with_range(answer: str, pos: int, first: int) -> tuple[list[int], int]:
+    """Return the pages starting at first, extended by a range such as "–52", and the new position."""
+    match = PAGE_RANGE.match(answer, pos)
+    if match and 0 < int(match["to"]) - first <= MAX_RANGE:
+        return list(range(first, int(match["to"]) + 1)), match.end()
+    return [first], pos
+
+
+def cited_pages(answer: str) -> set[tuple[int, int]]:
+    """Extract every (lecture, page) pair the answer cites.
+
+    Handles one page ("Lecture 2 · translated PDF, p. 52"), lists ("p. 51, p. 52") and ranges ("p. 51–52").
+    """
+    pairs: set[tuple[int, int]] = set()
+    for match in CITATION.finditer(answer):
+        lecture = int(match["lecture"])
+        pages, pos = _with_range(answer, match.end(), int(match["page"]))
+        pairs.update((lecture, page) for page in pages)
+        while (more := PAGE_LIST.match(answer, pos)):
+            pages, pos = _with_range(answer, more.end(), int(more["page"]))
+            pairs.update((lecture, page) for page in pages)
+    return pairs
+
+
 def check_answer(answer: str, called: list[str], search_errors: list[str], expect_lecture: int,
                  retrieved: set[tuple[int, int]]) -> dict:
     """Evaluate each rule without calling an LLM.
@@ -157,12 +188,16 @@ def check_answer(answer: str, called: list[str], search_errors: list[str], expec
     retrieved contains pairs of (lecture, cited page) returned by search.
     """
     cited = {int(match["lecture"]) for match in CITATION.finditer(answer)}
-    # TODO(Lecture 08 implementation): Check that cited pages are in retrieved.
+    pages = cited_pages(answer)
     return {
         "citation": bool(cited),
         "searched": "search_materials" in called,
         "no_search_error": not search_errors,
         "expected_lecture": expect_lecture in cited,
+        # Lecture 08 implementation: every cited (lecture, page) must be one that search actually returned.
+        # An answer with no citation passes this rule; the "citation" rule already fails it, so one problem
+        # is not counted twice.
+        "cited_pages_retrieved": pages <= retrieved,
     }
 
 
@@ -251,6 +286,7 @@ def summarize(rounds: list[list[dict]]) -> dict:
         "citation_rate": rate("citation"),
         "expected_lecture_rate": rate("expected_lecture"),
         "search_error_rate": 1 - rate("no_search_error"),
+        "cited_pages_retrieved_rate": rate("cited_pages_retrieved"),  # Lecture 08 implementation
         "requests_per_question": per_question("requests"),
         "searches_per_question": per_question("searches"),
         "latency_sec": per_question("latency_sec"),
